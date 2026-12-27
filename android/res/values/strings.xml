@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="overlay_description">Draws the Grid Notch around the front camera so you can tap it. It does not read the screen, your typing or your apps.</string>
+</resources>
