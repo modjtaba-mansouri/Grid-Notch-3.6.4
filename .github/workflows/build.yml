@@ -1,0 +1,18 @@
+name: Build Grid Notch
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet run --project tests
+      - run: dotnet publish EasyNotch.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GridNotch-3.6.4
+          path: out/GridNotch.exe
